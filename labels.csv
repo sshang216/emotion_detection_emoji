@@ -30,11 +30,11 @@
 11,Happy.jpg,happy,😆,test
 11,Neutral.jpg,neutral,😐,test
 11,Sad.jpg,sad,😔,test
-11,Surprised.jpg,surprised,🤭,test
-12,Anger.jpg,anger,😠,train
+11,Surprised.jpg,surprised,🙄,test
+12,Anger.jpg,anger,😣,train
 12,Contempt.jpg,contempt,🤨,train
-12,Disgust.jpg,disgust,🤢,train
-12,Fear.jpg,fear,😮,train
+12,Disgust.jpg,disgust,🤨,train
+12,Fear.jpg,fear,😨,train
 12,Happy.jpg,happy,😊,train
 12,Neutral.jpg,neutral,😐,train
 12,Sad.jpg,sad,😢,train
@@ -47,9 +47,9 @@
 13,Neutral.jpg,neutral,😐,train
 13,Sad.jpg,sad,😢,train
 13,Surprised.jpg,surprised,😮,train
-14,Anger.jpg,anger,😠,train
+14,Anger.jpg,anger,😡,train
 14,Contempt.jpg,contempt,🤨,train
-14,Disgust.jpg,disgust,😗,train
+14,Disgust.jpg,disgust,😖,train
 14,Fear.jpg,fear,😱,train
 14,Happy.jpg,happy,😀,train
 14,Neutral.jpg,neutral,😐,train
