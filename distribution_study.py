@@ -193,14 +193,14 @@ def evaluate(a):
     run=Path(a.run); man=jread(run/'manifest.json'); e=man['emojis']; rows=read_csv(run/'samples.csv'); x=np.load(run/'X.npy'); virtual=np.load(run/'virtual_P.npy'); assignment=set(map(key,read_csv(run/'survey_assignment.csv'))); out=run/'models'; config=jread(out/'model_config.json'); files=sorted((run/'real_responses').glob('*.csv')); ids=set(); votes={k:np.zeros(30,int) for k in assignment}; raw=[]
     for path in files:
         rr=read_csv(path); seen=set(); rid=path.stem
-        if rid not in {'R01','R02','R03'}: raise ValueError('R01/R02/R03 파일명만 허용')
+        if rid not in {f'R{i:02d}' for i in range(1, 11)}: raise ValueError('Rnn 파일명만 허용')
         for r in rr:
             k=key(r); v=r['selected_emoji']
             if r['rater_id']!=rid or k not in assignment or k in seen or v not in e: raise ValueError(f'응답 오류 {path}: {r}')
             seen.add(k); votes[k][e.index(v)]+=1; raw.append(r)
         if seen!=assignment: raise ValueError(f'{rid}: 미완료 {len(assignment-seen)}장')
         ids.add(rid)
-    if not 2<=len(ids)<=3: raise ValueError('완료된 실제 피험자 2~3명 필요 (권장 3명)')
+    if not 2<=len(ids)<=10: raise ValueError('완료된 실제 피험자 2~10명 필요 (권장 3명)')
     sel=np.array([i for i,r in enumerate(rows) if key(r) in assignment]); actual=np.array([votes[key(rows[i])] for i in sel])/len(ids); splits=np.array([rows[i]['split'] for i in sel]); dest=run/'evaluations'/datetime.now().strftime('%Y%m%d_%H%M%S_%f'); dest.mkdir(parents=True)
     for path in files: shutil.copy2(path,dest/path.name)
     write_csv(dest/'real_distribution.csv',[{**rows[i],'n':len(ids),**{f'p_{j+1:02d}':actual[k,j] for j in range(30)}} for k,i in enumerate(sel)])

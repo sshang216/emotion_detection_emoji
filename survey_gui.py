@@ -11,7 +11,7 @@ def read(p):
 def key(r): return r['subject_id'],r['image_name']
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--run',required=True); p.add_argument('--dataset',default='assets/archive-2/images'); p.add_argument('--rater',required=True,choices=['R01','R02','R03']); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('--run',required=True); p.add_argument('--dataset',default='assets/archive-2/images'); p.add_argument('--rater',required=True,choices=[f'R{i:02d}' for i in range(1, 11)]); a=p.parse_args()
     run=Path(a.run); rootdir=Path(a.dataset).resolve(); man=json.loads((run/'manifest.json').read_text(encoding='utf-8')); emojis=man['emojis']; rows=read(run/'survey_assignment.csv'); rid=a.rater
     paths={}
     for r in rows:
