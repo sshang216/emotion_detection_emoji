@@ -63,10 +63,6 @@ MediaPipe Face Landmarker의 Blendshape 값을 28차원 특징 벡터로 재구�
 | <img src="assets/emojis/21.png" width="52" alt="😔"><br><sub><b>21 · 😔</b><br>수심</sub> | <img src="assets/emojis/22.png" width="52" alt="🙁"><br><sub><b>22 · 🙁</b><br>시무룩함</sub> | <img src="assets/emojis/23.png" width="52" alt="🫤"><br><sub><b>23 · 🫤</b><br>난처함</sub> | <img src="assets/emojis/24.png" width="52" alt="🤢"><br><sub><b>24 · 🤢</b><br>메스꺼움</sub> | <img src="assets/emojis/25.png" width="52" alt="😢"><br><sub><b>25 · 😢</b><br>눈물</sub> |
 | <img src="assets/emojis/26.png" width="52" alt="😭"><br><sub><b>26 · 😭</b><br>오열</sub> | <img src="assets/emojis/27.png" width="52" alt="😠"><br><sub><b>27 · 😠</b><br>화남</sub> | <img src="assets/emojis/28.png" width="52" alt="😨"><br><sub><b>28 · 😨</b><br>두려움</sub> | <img src="assets/emojis/29.png" width="52" alt="😱"><br><sub><b>29 · 😱</b><br>경악</sub> | <img src="assets/emojis/30.png" width="52" alt="😮"><br><sub><b>30 · 😮</b><br>입 벌린 놀람</sub> |
 
-</div>
-
-> 위 이름은 표정 설명을 위한 참고 명칭입니다. 실제 감정이나 의도를 확정하는 레이블이 아니며, 하나의 얼굴 표정에 여러 이모지가 대응할 수 있습니다.
-
 ## 🧠 How It Works
 
 ```mermaid
