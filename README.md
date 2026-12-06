@@ -62,6 +62,7 @@ MediaPipe Face Landmarker의 Blendshape 값을 28차원 특징 벡터로 재구�
 | <img src="assets/emojis/16.png" width="52" alt="😑"><br><sub><b>16 · 😑</b><br>눈 감은 무표정</sub> | <img src="assets/emojis/17.png" width="52" alt="😒"><br><sub><b>17 · 😒</b><br>못마땅함</sub> | <img src="assets/emojis/18.png" width="52" alt="🙄"><br><sub><b>18 · 🙄</b><br>눈 굴림</sub> | <img src="assets/emojis/19.png" width="52" alt="😬"><br><sub><b>19 · 😬</b><br>이를 악묾</sub> | <img src="assets/emojis/20.png" width="52" alt="😞"><br><sub><b>20 · 😞</b><br>실망</sub> |
 | <img src="assets/emojis/21.png" width="52" alt="😔"><br><sub><b>21 · 😔</b><br>수심</sub> | <img src="assets/emojis/22.png" width="52" alt="🙁"><br><sub><b>22 · 🙁</b><br>시무룩함</sub> | <img src="assets/emojis/23.png" width="52" alt="🫤"><br><sub><b>23 · 🫤</b><br>난처함</sub> | <img src="assets/emojis/24.png" width="52" alt="🤢"><br><sub><b>24 · 🤢</b><br>메스꺼움</sub> | <img src="assets/emojis/25.png" width="52" alt="😢"><br><sub><b>25 · 😢</b><br>눈물</sub> |
 | <img src="assets/emojis/26.png" width="52" alt="😭"><br><sub><b>26 · 😭</b><br>오열</sub> | <img src="assets/emojis/27.png" width="52" alt="😠"><br><sub><b>27 · 😠</b><br>화남</sub> | <img src="assets/emojis/28.png" width="52" alt="😨"><br><sub><b>28 · 😨</b><br>두려움</sub> | <img src="assets/emojis/29.png" width="52" alt="😱"><br><sub><b>29 · 😱</b><br>경악</sub> | <img src="assets/emojis/30.png" width="52" alt="😮"><br><sub><b>30 · 😮</b><br>입 벌린 놀람</sub> |
+</div>
 
 ## 🧠 How It Works
 
