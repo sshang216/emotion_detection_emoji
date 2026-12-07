@@ -1,0 +1,46 @@
+import numpy as np
+from constants import EMOJIS, FEATURE_INDEX, NUM_FEATURES
+PROTOTYPE_VERSION = 'real-only-M4-support-bounded'
+_EXPECTED_EMOJIS = ['😀', '🤣', '🤭', '😆', '🙂', '😊', '😉', '😏', '😣', '😤', '😡', '😖', '🤪', '🤨', '😐', '😑', '😒', '🙄', '😬', '😞', '😔', '🙁', '🫤', '🤢', '😢', '😭', '😠', '😨', '😱', '😮']
+_EXPECTED_FEATURES = ['smile', 'smile_asym', 'frown', 'frown_asym', 'eye_wide', 'eye_wide_asym', 'eye_squint', 'blink', 'blink_asym', 'brow_down', 'brow_inner_up', 'brow_outer_up', 'brow_asym', 'cheek_squint', 'mouth_press', 'mouth_dimple', 'dimple_asym', 'mouth_stretch', 'nose_sneer', 'mouth_upper_up', 'mouth_pucker', 'mouth_funnel', 'jaw_open', 'mouth_close', 'mouth_shift', 'gaze_up', 'gaze_side', 'cheek_puff']
+if list(EMOJIS) != _EXPECTED_EMOJIS or NUM_FEATURES != len(_EXPECTED_FEATURES) or any(FEATURE_INDEX.get(v) != j for j, v in enumerate(_EXPECTED_FEATURES)):
+    raise ValueError("Emoji or feature order mismatch")
+PROTOTYPE_SPECS = {
+    '😀': {'smile': 0.8899241089820862, 'smile_asym': 0.03749999776482582, 'eye_squint': 0.1733109951019287, 'blink': 0.07499999552965164, 'mouth_press': 0.029999999329447746, 'mouth_stretch': 0.044999998062849045, 'mouth_upper_up': 0.3999999761581421, 'jaw_open': 0.05662236735224724},
+    '🤣': {'smile': 0.8999999761581421, 'smile_asym': 0.029999999329447746, 'eye_squint': 0.25, 'blink': 0.11999999731779099, 'mouth_press': 0.03999999910593033, 'mouth_stretch': 0.10000000149011612, 'mouth_upper_up': 0.44999998807907104, 'jaw_open': 0.10000000149011612},
+    '🤭': {'smile': 0.6875, 'smile_asym': 0.03749999776482582, 'eye_squint': 0.08999999612569809, 'blink': 0.05250000208616257, 'mouth_press': 0.09999999403953552, 'mouth_upper_up': 0.22500000894069672, 'jaw_open': 0.007499999832361937},
+    '😆': {'smile': 0.8199999928474426, 'smile_asym': 0.029999999329447746, 'eye_squint': 0.23000000417232513, 'blink': 0.11999999731779099, 'mouth_press': 0.05000000074505806, 'mouth_stretch': 0.07999999821186066, 'mouth_upper_up': 0.3799999952316284, 'jaw_open': 0.03999999910593033},
+    '🙂': {'smile': 0.5, 'smile_asym': 0.02499999850988388, 'eye_squint': 0.07499999552965164, 'blink': 0.04999999701976776, 'mouth_press': 0.022499999031424522, 'mouth_upper_up': 0.14999999105930328, 'jaw_open': 0.01249999925494194},
+    '😊': {'smile': 0.758745014667511, 'smile_asym': 0.022499999031424522, 'eye_squint': 0.19999998807907104, 'blink': 0.08749999850988388, 'mouth_press': 0.03750000149011612, 'mouth_stretch': 0.03750000149011612, 'mouth_upper_up': 0.375, 'jaw_open': 0.014999999664723873},
+    '😉': {'smile': 0.6000000238418579, 'smile_asym': 0.03999999910593033, 'eye_squint': 0.07999999821186066, 'blink': 0.1599999964237213, 'blink_asym': 0.20000000298023224, 'mouth_upper_up': 0.23999999463558197, 'jaw_open': 0.009999999776482582},
+    '😏': {'smile': 0.03749999776482582, 'smile_asym': 0.04999999701976776, 'eye_squint': 0.11250000447034836, 'blink': 0.07499999552965164, 'blink_asym': 0.03749999776482582, 'brow_down': 0.08749999850988388, 'brow_inner_up': 0.125, 'brow_outer_up': 0.09999999403953552, 'brow_asym': 0.125, 'mouth_shift': 0.02499999850988388, 'gaze_side': 0.125},
+    '😣': {'eye_squint': 0.22500000894069672, 'blink': 0.125, 'brow_down': 0.14999999105930328, 'brow_inner_up': 0.05999999865889549, 'mouth_press': 0.09999999403953552, 'mouth_stretch': 0.09999999403953552, 'mouth_pucker': 0.02499999850988388, 'jaw_open': 0.007499999832361937},
+    '😤': {'eye_squint': 0.18000000715255737, 'blink': 0.10000000149011612, 'brow_down': 0.18000000715255737, 'mouth_press': 0.10999999940395355, 'mouth_stretch': 0.029999999329447746, 'mouth_pucker': 0.03999999910593033, 'jaw_open': 0.009999999776482582},
+    '😡': {'eye_squint': 0.19999998807907104, 'brow_down': 0.2874999940395355, 'mouth_press': 0.06750000268220901, 'mouth_stretch': 0.03750000149011612, 'mouth_upper_up': 0.044999998062849045, 'jaw_open': 0.014999999664723873, 'gaze_side': 0.022499999031424522},
+    '😖': {'eye_squint': 0.2750000059604645, 'blink': 0.14999999105930328, 'brow_down': 0.1875, 'brow_inner_up': 0.07500000298023224, 'brow_asym': 0.029999999329447746, 'mouth_press': 0.07499999552965164, 'mouth_stretch': 0.14999999105930328, 'jaw_open': 0.022499999031424522},
+    '🤪': {'smile': 0.25, 'smile_asym': 0.03999999910593033, 'eye_wide': 0.10000000149011612, 'eye_wide_asym': 0.07999999821186066, 'brow_inner_up': 0.20000000298023224, 'brow_outer_up': 0.25, 'brow_asym': 0.15000000596046448, 'mouth_pucker': 0.10000000149011612, 'jaw_open': 0.18000000715255737},
+    '🤨': {'eye_squint': 0.07868196815252304, 'blink': 0.0625, 'brow_down': 0.0864425078034401, 'brow_inner_up': 0.11999999731779099, 'brow_outer_up': 0.13500000536441803, 'brow_asym': 0.13500000536441803, 'mouth_shift': 0.014999999664723873, 'gaze_side': 0.09999999403953552},
+    '😐': {},
+    '😑': {'eye_squint': 0.07500000298023224, 'blink': 0.10500000417232513, 'mouth_press': 0.022499999031424522, 'gaze_side': 0.014999999664723873},
+    '😒': {'eye_squint': 0.14999999105930328, 'blink': 0.07499999552965164, 'brow_down': 0.12387581169605255, 'brow_inner_up': 0.044999998062849045, 'brow_asym': 0.044999998062849045, 'mouth_press': 0.014999999664723873, 'mouth_shift': 0.02499999850988388, 'gaze_side': 0.25},
+    '🙄': {'eye_wide': 0.03749999776482582, 'blink': 0.029999999329447746, 'brow_inner_up': 0.05999999865889549, 'brow_outer_up': 0.125, 'gaze_up': 0.22500000894069672, 'gaze_side': 0.09999999403953552},
+    '😬': {'eye_wide': 0.07499999552965164, 'eye_wide_asym': 0.03749999776482582, 'brow_inner_up': 0.19999998807907104, 'brow_outer_up': 0.17499999701976776, 'mouth_press': 0.08749999850988388, 'mouth_stretch': 0.125, 'mouth_pucker': 0.029999999329447746, 'jaw_open': 0.0625},
+    '😞': {'eye_squint': 0.09999999403953552, 'blink': 0.08749999850988388, 'blink_asym': 0.014999999664723873, 'brow_down': 0.07499999552965164, 'brow_inner_up': 0.08999999612569809, 'brow_outer_up': 0.029999999329447746, 'mouth_stretch': 0.01249999925494194, 'mouth_pucker': 0.029999999329447746, 'gaze_side': 0.029999999329447746},
+    '😔': {'eye_squint': 0.125, 'blink': 0.125, 'blink_asym': 0.02499999850988388, 'brow_down': 0.04999999701976776, 'brow_inner_up': 0.22500000894069672, 'brow_outer_up': 0.03750000149011612, 'mouth_pucker': 0.029999999329447746, 'gaze_side': 0.04999999701976776},
+    '🙁': {'frown': 0.022499999031424522, 'eye_squint': 0.07499999552965164, 'blink': 0.04999999701976776, 'brow_down': 0.05999999865889549, 'brow_inner_up': 0.125, 'mouth_pucker': 0.0625, 'gaze_side': 0.022499999031424522},
+    '🫤': {'frown': 0.014999999664723873, 'eye_squint': 0.044999998062849045, 'blink': 0.03750000149011612, 'brow_inner_up': 0.07500000298023224, 'brow_asym': 0.08100235462188721, 'mouth_pucker': 0.029999999329447746, 'mouth_shift': 0.029999999329447746, 'gaze_side': 0.05999999865889549},
+    '🤢': {'smile': 0.022499999031424522, 'eye_squint': 0.17499999701976776, 'blink': 0.09999999403953552, 'blink_asym': 0.04999999701976776, 'brow_down': 0.23749999701976776, 'mouth_upper_up': 0.07499999552965164, 'mouth_pucker': 0.14999999105930328, 'gaze_up': 0.03749999776482582, 'gaze_side': 0.2874999940395355},
+    '😢': {'eye_squint': 0.125, 'blink': 0.125, 'blink_asym': 0.022499999031424522, 'brow_down': 0.07499999552965164, 'brow_inner_up': 0.25, 'brow_outer_up': 0.044999998062849045, 'mouth_pucker': 0.03750000149011612, 'gaze_side': 0.03750000149011612},
+    '😭': {'eye_squint': 0.22500000894069672, 'blink': 0.19999998807907104, 'blink_asym': 0.04999999701976776, 'brow_down': 0.125, 'brow_inner_up': 0.3499999940395355, 'brow_outer_up': 0.05999999865889549, 'mouth_pucker': 0.05999999865889549, 'jaw_open': 0.14999999105930328, 'gaze_side': 0.07499999552965164},
+    '😠': {'eye_squint': 0.125, 'brow_down': 0.15066082775592804, 'mouth_press': 0.044999998062849045, 'mouth_stretch': 0.022499999031424522, 'mouth_upper_up': 0.029999999329447746, 'jaw_open': 0.007499999832361937, 'gaze_side': 0.03306136280298233},
+    '😨': {'eye_wide': 0.09999999403953552, 'eye_wide_asym': 0.0625, 'brow_inner_up': 0.29295098781585693, 'brow_outer_up': 0.3999999761581421, 'brow_asym': 0.044999998062849045, 'mouth_stretch': 0.022499999031424522, 'mouth_pucker': 0.06750000268220901, 'mouth_funnel': 0.02499999850988388, 'jaw_open': 0.1875, 'gaze_side': 0.0463629812002182},
+    '😱': {'eye_wide': 0.16249999403953552, 'eye_wide_asym': 0.044999998062849045, 'brow_inner_up': 0.4179069697856903, 'brow_outer_up': 0.5861682295799255, 'brow_asym': 0.09999999403953552, 'mouth_stretch': 0.029999999329447746, 'mouth_pucker': 0.15000000596046448, 'mouth_funnel': 0.04168452322483063, 'jaw_open': 0.4266144335269928},
+    '😮': {'eye_wide': 0.08749999850988388, 'eye_wide_asym': 0.04999999701976776, 'brow_inner_up': 0.3582441210746765, 'brow_outer_up': 0.3943461775779724, 'brow_asym': 0.06750000268220901, 'mouth_pucker': 0.14249999821186066, 'mouth_funnel': 0.022499999031424522, 'jaw_open': 0.1869792342185974, 'mouth_close': 0.014999999664723873, 'gaze_side': 0.07500000298023224},
+}
+def _build_matrix():
+    matrix = np.zeros((len(EMOJIS), NUM_FEATURES), dtype=np.float32)
+    for row, emoji in enumerate(EMOJIS):
+        for name, value in PROTOTYPE_SPECS[emoji].items():
+            matrix[row, FEATURE_INDEX[name]] = value
+    return matrix
+P = _build_matrix()

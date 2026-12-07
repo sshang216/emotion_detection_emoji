@@ -1,1 +1,27 @@
 .venv/
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Original datasets and local experiment records
+assets/archive-2/
+batch_results/
+experiment_runs/
+distribution_runs/
+distribution_runs_v2/
+label_backups/
+prototype_training/
+m4_followup/compare_six/results/
+simultaneous_compare/results/
+
+# Local prototype backups
+prototypes_before_real.py
+prototypes_real_M3_backup.py
+prototypes.before_final.*.py
+prototypes_final_M3C.py
